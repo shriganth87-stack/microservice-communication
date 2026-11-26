@@ -22,31 +22,31 @@ public class OrderController {
 //    REST TEMPLATE
     @PostMapping("/create")
     public ResponseEntity<String> create(@RequestBody ProductRequest request) {
-        ResponseEntity<String> response = restTemplate.postForEntity("http://localhost:8080/product/create", request, String.class);
+        ResponseEntity<String> response = restTemplate.postForEntity("http://localhost:8081/product/create", request, String.class);
         return ResponseEntity.status(HttpStatus.CREATED).body(response.getBody());
     }
 
     @GetMapping("")
     public ResponseEntity<List<Product>> getProducts() {
-        ResponseEntity<List<Product>> allProducts = restTemplate.exchange("http://localhost:8080/product", HttpMethod.GET, null, new ParameterizedTypeReference<List<Product>>() {});
+        ResponseEntity<List<Product>> allProducts = restTemplate.exchange("http://localhost:8081/product", HttpMethod.GET, null, new ParameterizedTypeReference<List<Product>>() {});
         return ResponseEntity.ok(allProducts.getBody());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProduct(@PathVariable Long id) {
-        ResponseEntity<Product> product = restTemplate.exchange("http://localhost:8080/product/{id}", HttpMethod.GET, null, Product.class, id);
+        ResponseEntity<Product> product = restTemplate.exchange("http://localhost:8081/product/{id}", HttpMethod.GET, null, Product.class, id);
         return ResponseEntity.ok(product.getBody());
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<String> update(@PathVariable Long id, @RequestBody ProductRequest request) {
-        ResponseEntity<String> response = restTemplate.exchange("http://localhost:8080/product/{id}", HttpMethod.PUT, new HttpEntity<>(request), String.class, id);
+        ResponseEntity<String> response = restTemplate.exchange("http://localhost:8081/product/{id}", HttpMethod.PUT, new HttpEntity<>(request), String.class, id);
         return ResponseEntity.ok(response.getBody());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
-        ResponseEntity<String> response = restTemplate.exchange("http://localhost:8080/product/{id}", HttpMethod.DELETE, null, String.class, id);
+        ResponseEntity<String> response = restTemplate.exchange("http://localhost:8081/product/{id}", HttpMethod.DELETE, null, String.class, id);
         return ResponseEntity.ok(response.getBody());
     }
 
